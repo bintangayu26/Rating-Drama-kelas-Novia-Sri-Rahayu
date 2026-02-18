@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rating Drama Sekolah</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    .title-font {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    /* Pastel Paradise Background */
+    .paradise-bg {
+      background: linear-gradient(135deg, #B4D7FF 0%, #D4E4FF 20%, #E8D4F8 40%, #F4D9F4 60%, #FFD9E8 80%, #FFD4D9 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .paradise-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 15% 25%, rgba(200, 180, 255, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(255, 200, 200, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(212, 228, 255, 0.15) 0%, transparent 60%);
+      animation: floatBg 15s ease-in-out infinite;
+    }
+    
+    @keyframes floatBg {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.03); }
+    }
+    
+    /* Floating elements */
+    .float-element {
+      position: absolute;
+      opacity: 0.2;
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+    
+    .float-element:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+    .float-element:nth-child(2) { right: 8%; top: 20%; animation-delay: 2s; }
+    .float-element:nth-child(3) { left: 12%; bottom: 15%; animation-delay: 4s; }
+    .float-element:nth-child(4) { right: 15%; bottom: 20%; animation-delay: 1s; }
+    .float-element:nth-child(5) { left: 50%; top: 5%; animation-delay: 3s; }
+    
+    /* Custom slider styling for pastel */
+    .custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #B4D7FF, #D4E4FF, #E8D4F8, #F4D9F4, #FFD9E8);
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    
+    .custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF, #F5F5F5);
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(150, 100, 200, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      border: 2.5px solid #9B8FD9;
+      transition: all 0.3s ease;
+    }
+    
+    .custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 5px 18px rgba(150, 100, 200, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+    
+    .custom-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF, #F5F5F5);
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(150, 100, 200, 0.3);
+      border: 2.5px solid #9B8FD9;
+    }
+    
+    /* Card styling with pastel */
+    .paradise-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(155, 143, 217, 0.25);
+      box-shadow: 
+        0 20px 40px rgba(155, 143, 217, 0.12),
+        0 8px 16px rgba(200, 180, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Toast notification */
+    .toast {
+      animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%) scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .toast-exit {
+      animation: slideOut 0.3s ease-in forwards;
+    }
+    
+    @keyframes slideOut {
+      to {
+        transform: translateX(100%) scale(0.8);
+        opacity: 0;
+      }
+    }
+    
+    /* Decorative border */
+    .pastel-border {
+      position: relative;
+    }
+    
+    .pastel-border::before {
+      content: '✨';
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      font-size: 20px;
+    }
+    
+    .pastel-border::after {
+      content: '💫';
+      position: absolute;
+      bottom: -12px;
+      right: 20px;
+      font-size: 18px;
+    }
+    
+    /* History item animation */
+    .history-item {
+      animation: fadeSlideUp 0.5s ease-out;
+    }
+    
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Score badge */
+    .score-badge {
+      background: linear-gradient(135deg, #B4D7FF 0%, #D4E4FF 100%);
+      box-shadow: 0 4px 15px rgba(180, 215, 255, 0.3);
+    }
+    
+    /* Button styling */
+    .paradise-btn {
+      background: linear-gradient(135deg, #9B8FD9 0%, #7C6FA3 100%);
+      box-shadow: 0 4px 15px rgba(155, 143, 217, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .paradise-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(155, 143, 217, 0.4);
+    }
+    
+    .paradise-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* Input focus styling */
+    .paradise-input:focus {
+      border-color: #9B8FD9;
+      box-shadow: 0 0 0 3px rgba(155, 143, 217, 0.2);
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(212, 228, 255, 0.5);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #B4D7FF, #9B8FD9);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #9B8FD9, #7C6FA3);
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Tab styling */
+    .tab-active {
+      background: linear-gradient(135deg, #9B8FD9 0%, #7C6FA3 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(155, 143, 217, 0.3);
+    }
+    
+    .tab-inactive {
+      background: rgba(255, 255, 255, 0.8);
+      color: #7C6FA3;
+    }
+    
+    .tab-inactive:hover {
+      background: rgba(255, 255, 255, 1);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto">
+  <div id="app-wrapper" class="w-full min-h-full paradise-bg">
+   <!-- Floating leaves -->
+   <div class="float-element text-3xl">
+    ✨
+   </div>
+   <div class="float-element text-4xl">
+    💜
+   </div>
+   <div class="float-element text-3xl">
+    🌸
+   </div>
+   <div class="float-element text-4xl">
+    💙
+   </div>
+   <div class="float-element text-3xl">
+    🦋
+   </div>
+   <div class="relative z-10 w-full max-w-4xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="text-center mb-8">
+     <div class="inline-block mb-4">
+      <div class="flex items-center justify-center gap-3 mb-2">
+       <span class="text-4xl">🎭</span>
+       <h1 id="site-title" class="title-font text-4xl md:text-5xl font-bold text-blue-600 drop-shadow-lg">Rating Drama Sekolah</h1><span class="text-4xl">✨</span>
+      </div>
+      <p id="subtitle" class="text-blue-500 text-lg font-light tracking-wide">Penilaian Pertunjukan Seni Drama</p>
+     </div>
+    </header><!-- Tab Navigation -->
+    <div class="flex justify-center gap-2 mb-6">
+     <button id="tab-form" onclick="switchTab('form')" class="tab-active px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2"> <span>📝</span> Form Penilaian </button> <button id="tab-history" onclick="switchTab('history')" class="tab-inactive px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2"> <span>📜</span> Riwayat <span id="history-count" class="bg-white/20 px-2 py-0.5 rounded-full text-sm">0</span> </button>
+    </div><!-- Form Section -->
+    <section id="form-section" class="nature-card rounded-3xl p-6 md:p-8 vine-border">
+     <form id="rating-form" onsubmit="handleSubmit(event)">
+      <!-- Judul Drama -->
+      <div class="mb-6">
+       <label class="block text-blue-700 font-semibold mb-2 flex items-center gap-2"> <span class="text-xl">🎬</span> Judul Drama </label> <input type="text" id="judul-drama" required placeholder="Masukkan judul drama..." class="paradise-input w-full px-4 py-3 rounded-xl border-2 border-blue-200 focus:outline-none transition-all duration-300 bg-white/80">
+      </div><!-- Sliders Container -->
+      <div class="grid md:grid-cols-2 gap-6 mb-6">
+       <!-- Penguasaan Peran -->
+       <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-2xl border border-blue-100">
+        <label class="block text-blue-700 font-semibold mb-3 flex items-center gap-2"> <span class="text-xl">🎭</span> Penguasaan Peran Pemain </label> <input type="range" id="penguasaan-peran" min="70" max="100" value="85" class="custom-slider w-full cursor-pointer" oninput="updateSliderValue(this, 'penguasaan-value')">
+        <div class="flex justify-between mt-2 text-sm text-blue-600">
+         <span>70</span> <span id="penguasaan-value" class="font-bold text-lg text-blue-700 bg-white px-3 py-1 rounded-full shadow">85</span> <span>100</span>
+        </div>
+       </div><!-- Ekspresi Artikulasi -->
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-5 rounded-2xl border border-purple-100">
+        <label class="block text-purple-700 font-semibold mb-3 flex items-center gap-2"> <span class="text-xl">🗣️</span> Ekspresi &amp; Artikulasi Dialog </label> <input type="range" id="ekspresi-artikulasi" min="70" max="100" value="85" class="custom-slider w-full cursor-pointer" oninput="updateSliderValue(this, 'ekspresi-value')">
+        <div class="flex justify-between mt-2 text-sm text-purple-600">
+         <span>70</span> <span id="ekspresi-value" class="font-bold text-lg text-purple-700 bg-white px-3 py-1 rounded-full shadow">85</span> <span>100</span>
+        </div>
+       </div><!-- Alur Cerita -->
+       <div class="bg-gradient-to-br from-pink-50 to-rose-50 p-5 rounded-2xl border border-pink-100">
+        <label class="block text-pink-700 font-semibold mb-3 flex items-center gap-2"> <span class="text-xl">📖</span> Alur Cerita &amp; Pesan </label> <input type="range" id="alur-cerita" min="70" max="100" value="85" class="custom-slider w-full cursor-pointer" oninput="updateSliderValue(this, 'alur-value')">
+        <div class="flex justify-between mt-2 text-sm text-pink-600">
+         <span>70</span> <span id="alur-value" class="font-bold text-lg text-pink-700 bg-white px-3 py-1 rounded-full shadow">85</span> <span>100</span>
+        </div>
+       </div><!-- Kerjasama -->
+       <div class="bg-gradient-to-br from-cyan-50 to-blue-50 p-5 rounded-2xl border border-cyan-100">
+        <label class="block text-cyan-700 font-semibold mb-3 flex items-center gap-2"> <span class="text-xl">🤝</span> Kerjasama Tim </label> <input type="range" id="kerjasama" min="70" max="100" value="85" class="custom-slider w-full cursor-pointer" oninput="updateSliderValue(this, 'kerjasama-value')">
+        <div class="flex justify-between mt-2 text-sm text-cyan-600">
+         <span>70</span> <span id="kerjasama-value" class="font-bold text-lg text-cyan-700 bg-white px-3 py-1 rounded-full shadow">85</span> <span>100</span>
+        </div>
+       </div>
+      </div><!-- Penilaian Keseluruhan -->
+      <div class="bg-gradient-to-br from-yellow-50 to-amber-50 p-5 rounded-2xl border border-yellow-200 mb-6">
+       <label class="block text-yellow-800 font-semibold mb-3 flex items-center gap-2"> <span class="text-xl">⭐</span> Penilaian Keseluruhan </label> <input type="range" id="penilaian-keseluruhan" min="70" max="100" value="85" class="custom-slider w-full cursor-pointer" oninput="updateSliderValue(this, 'keseluruhan-value')">
+       <div class="flex justify-between mt-2 text-sm text-yellow-700">
+        <span>70</span> <span id="keseluruhan-value" class="font-bold text-xl text-yellow-700 bg-white px-4 py-1 rounded-full shadow">85</span> <span>100</span>
+       </div>
+      </div><!-- Komentar -->
+      <div class="mb-6">
+       <label class="block text-blue-700 font-semibold mb-2 flex items-center gap-2"> <span class="text-xl">💬</span> Komentar &amp; Saran </label> <textarea id="komentar" rows="4" placeholder="Tulis komentar atau saran untuk pertunjukan drama..." class="paradise-input w-full px-4 py-3 rounded-xl border-2 border-blue-200 focus:outline-none transition-all duration-300 bg-white/80 resize-none"></textarea>
+      </div><!-- Status Message -->
+      <div id="status-message" class="hidden mb-4 p-4 rounded-xl text-sm font-medium"></div><!-- Submit Button --> <button type="submit" id="submit-btn" class="paradise-btn w-full py-4 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"> <span id="btn-icon">✨</span> <span id="btn-text">Kirim Penilaian</span> </button>
+     </form>
+    </section><!-- History Section -->
+    <section id="history-section" class="nature-card rounded-3xl p-6 md:p-8 hidden">
+     <div class="flex items-center justify-between mb-6">
+      <h2 class="title-font text-2xl font-bold text-emerald-800 flex items-center gap-2"><span>📜</span> Riwayat Penilaian</h2><button id="clear-history-btn" onclick="showClearConfirmation()" class="px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 text-sm"> <span>🗑️</span> Hapus Semua </button>
+     </div><!-- Clear Confirmation -->
+     <div id="clear-confirmation" class="hidden mb-4 p-4 bg-red-50 border border-red-200 rounded-xl">
+      <p class="text-red-700 mb-3">Yakin ingin menghapus semua riwayat penilaian?</p>
+      <div class="flex gap-2">
+       <button onclick="confirmClearHistory()" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-all"> Ya, Hapus </button> <button onclick="hideClearConfirmation()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg font-medium transition-all"> Batal </button>
+      </div>
+     </div><!-- History List -->
+     <div id="history-list" class="space-y-4">
+      <!-- History items will be rendered here -->
+     </div><!-- Empty State -->
+     <div id="empty-history" class="text-center py-12">
+      <div class="text-6xl mb-4">
+       🎭
+      </div>
+      <p class="text-emerald-600 text-lg">Belum ada riwayat penilaian</p>
+      <p class="text-emerald-500 text-sm mt-2">Mulai nilai pertunjukan drama pertama Anda!</p>
+     </div>
+    </section><!-- Footer -->
+    <footer class="text-center mt-8 text-emerald-100">
+     <p id="footer-text" class="text-sm">🌿 Dibuat dengan cinta untuk seni drama sekolah 🎭</p>
+    </footer>
+   </div><!-- Toast Container -->
+   <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_title: 'Rating Drama Sekolah',
+      subtitle: 'Penilaian Pertunjukan Seni Drama',
+      api_url: 'https://script.google.com/macros/s/AKfycbz72vMcDH3e8832M7I-KHr9njuaKQixkL-xB3ncc3kYDOaByT-NkpyZiicN3gu_n0YP_A/exec',
+      footer_text: '✨ Dibuat dengan cinta untuk seni drama sekolah 🎭',
+      primary_color: '#9B8FD9',
+      secondary_color: '#B4D7FF',
+      accent_color: '#E8D4F8',
+      text_color: '#3B82F6',
+      background_color: '#D4E4FF',
+      font_family: 'Quicksand',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+    let ratingsData = [];
+    let isLoading = false;
+    let currentTab = 'form';
+
+    // Update slider value display
+    function updateSliderValue(slider, valueId) {
+      document.getElementById(valueId).textContent = slider.value;
+    }
+
+    // Show status message
+    function showMessage(message, type = 'success') {
+      const statusDiv = document.getElementById('status-message');
+      const bgColor = type === 'success' ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : 
+                      type === 'error' ? 'bg-red-100 text-red-700 border border-red-300' : 
+                      'bg-blue-100 text-blue-700 border border-blue-300';
+      
+      statusDiv.className = `${bgColor} p-4 rounded-xl text-sm font-medium`;
+      statusDiv.textContent = message;
+      statusDiv.classList.remove('hidden');
+      
+      if (type === 'success') {
+        setTimeout(() => {
+          statusDiv.classList.add('hidden');
+        }, 5000);
+      }
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const bgColor = type === 'success' ? 'bg-emerald-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+      
+      toast.className = `toast ${bgColor} text-white px-6 py-4 rounded-xl shadow-lg flex items-center gap-3 max-w-sm`;
+      toast.innerHTML = `
+        <span class="text-xl">${type === 'success' ? '✅' : type === 'error' ? '❌' : '⚠️'}</span>
+        <span class="font-medium">${message}</span>
+      `;
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.add('toast-exit');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Set loading state
+    function setLoading(loading) {
+      isLoading = loading;
+      const btn = document.getElementById('submit-btn');
+      const icon = document.getElementById('btn-icon');
+      const text = document.getElementById('btn-text');
+      
+      if (loading) {
+        btn.disabled = true;
+        icon.innerHTML = '<div class="spinner"></div>';
+        text.textContent = 'Mengirim...';
+      } else {
+        btn.disabled = false;
+        icon.innerHTML = '🌿';
+        text.textContent = 'Kirim Penilaian';
+      }
+    }
+
+    // Switch tabs
+    function switchTab(tab) {
+      currentTab = tab;
+      const formSection = document.getElementById('form-section');
+      const historySection = document.getElementById('history-section');
+      const tabForm = document.getElementById('tab-form');
+      const tabHistory = document.getElementById('tab-history');
+      
+      if (tab === 'form') {
+        formSection.classList.remove('hidden');
+        historySection.classList.add('hidden');
+        tabForm.className = 'tab-active px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2';
+        tabHistory.className = 'tab-inactive px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2';
+      } else {
+        formSection.classList.add('hidden');
+        historySection.classList.remove('hidden');
+        tabForm.className = 'tab-inactive px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2';
+        tabHistory.className = 'tab-active px-6 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2';
+      }
+    }
+
+    // Submit to Google Apps Script
+    async function submitRating(formData) {
+      const apiUrl = config.api_url || defaultConfig.api_url;
+      
+      if (!apiUrl) {
+        showMessage('❌ URL Google Apps Script belum diatur. Silakan atur di Edit Panel.', 'error');
+        return { success: false };
+      }
+
+      try {
+        setLoading(true);
+
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        // Dengan mode 'no-cors', request tetap terkirim ke Google Apps Script
+        await new Promise(resolve => setTimeout(resolve, 1200));
+
+        return { success: true };
+
+      } catch (error) {
+        console.error('Error:', error);
+        showMessage('❌ Gagal mengirim data. Periksa URL Google Apps Script Anda.', 'error');
+        return { success: false };
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // Submit to Google Apps Script
+    async function submitToGoogleScript(formData) {
+      return await submitRating({
+        JudulDrama: formData.JudulDrama,
+        PenguasaanPeranPemain: formData.PenguasaanPeranPemain,
+        EkspresiArtikulasiDialog: formData.EkspresiArtikulasiDialog,
+        AlurCeritadanPesan: formData.AlurCeritadanPesan,
+        KerjaSama: formData.KerjaSama,
+        PenilaianKeseluruhan: formData.PenilaianKeseluruhan,
+        Komentar: formData.Komentar
+      });
+    }
+
+    // Handle form submission
+    async function handleSubmit(event) {
+      event.preventDefault();
+      
+      if (isLoading) return;
+      
+      // Check data limit
+      if (ratingsData.length >= 999) {
+        showMessage('⚠️ Batas maksimal 999 penilaian tercapai!', 'error');
+        return;
+      }
+      
+      const judulDrama = document.getElementById('judul-drama').value.trim();
+      if (!judulDrama) {
+        showMessage('❌ Mohon isi judul drama!', 'error');
+        return;
+      }
+      
+      const formData = {
+        JudulDrama: judulDrama,
+        PenguasaanPeranPemain: parseInt(document.getElementById('penguasaan-peran').value),
+        EkspresiArtikulasiDialog: parseInt(document.getElementById('ekspresi-artikulasi').value),
+        AlurCeritadanPesan: parseInt(document.getElementById('alur-cerita').value),
+        KerjaSama: parseInt(document.getElementById('kerjasama').value),
+        PenilaianKeseluruhan: parseInt(document.getElementById('penilaian-keseluruhan').value),
+        Komentar: document.getElementById('komentar').value.trim(),
+        created_at: new Date().toISOString()
+      };
+      
+      // Calculate average
+      formData.rata_rata = Math.round(
+        (formData.PenguasaanPeranPemain + 
+         formData.EkspresiArtikulasiDialog + 
+         formData.AlurCeritadanPesan + 
+         formData.KerjaSama + 
+         formData.PenilaianKeseluruhan) / 5
+      );
+      
+      setLoading(true);
+      
+      try {
+        // First, send to Google Apps Script
+        const gsResult = await submitRating(formData);
+        
+        if (gsResult.success) {
+          showMessage('✅ Penilaian berhasil dikirim ke Google Sheets!', 'success');
+          
+          // Then save to local Data SDK
+          if (window.dataSdk) {
+            const localFormData = {
+              JudulDrama: formData.JudulDrama,
+              PenguasaanPeranPemain: formData.PenguasaanPeranPemain,
+              EkspresiArtikulasiDialog: formData.EkspresiArtikulasiDialog,
+              AlurCeritadanPesan: formData.AlurCeritadanPesan,
+              KerjaSama: formData.KerjaSama,
+              PenilaianKeseluruhan: formData.PenilaianKeseluruhan,
+              Komentar: formData.Komentar,
+              rata_rata: formData.rata_rata,
+              created_at: formData.created_at
+            };
+            
+            const result = await window.dataSdk.create(localFormData);
+            
+            if (result.isOk) {
+              showToast('Juga tersimpan di riwayat lokal!', 'success');
+              document.getElementById('rating-form').reset();
+              resetSliders();
+            } else {
+              showToast('Berhasil dikirim tapi gagal menyimpan lokal', 'warning');
+            }
+          } else {
+            // If no Data SDK, just clear the form
+            document.getElementById('rating-form').reset();
+            resetSliders();
+          }
+        } else {
+          showMessage('❌ Gagal mengirim data. Periksa URL Google Apps Script.', 'error');
+        }
+        
+      } catch (error) {
+        console.error('Submit error:', error);
+        showMessage('❌ Terjadi kesalahan saat mengirim data', 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // Reset sliders to default
+    function resetSliders() {
+      const sliders = ['penguasaan-peran', 'ekspresi-artikulasi', 'alur-cerita', 'kerjasama', 'penilaian-keseluruhan'];
+      const values = ['penguasaan-value', 'ekspresi-value', 'alur-value', 'kerjasama-value', 'keseluruhan-value'];
+      
+      sliders.forEach((id, index) => {
+        document.getElementById(id).value = 85;
+        document.getElementById(values[index]).textContent = '85';
+      });
+    }
+
+    // Render history list
+    function renderHistory(data) {
+      const historyList = document.getElementById('history-list');
+      const emptyHistory = document.getElementById('empty-history');
+      const historyCount = document.getElementById('history-count');
+      const clearBtn = document.getElementById('clear-history-btn');
+      
+      historyCount.textContent = data.length;
+      
+      if (data.length === 0) {
+        historyList.innerHTML = '';
+        emptyHistory.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+      
+      emptyHistory.classList.add('hidden');
+      clearBtn.classList.remove('hidden');
+      
+      // Sort by date (newest first)
+      const sorted = [...data].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      
+      // Update or create elements
+      const existingIds = new Set();
+      sorted.forEach((item, index) => {
+        existingIds.add(item.__backendId);
+        let element = historyList.querySelector(`[data-id="${item.__backendId}"]`);
+        
+        if (!element) {
+          element = document.createElement('div');
+          element.dataset.id = item.__backendId;
+          element.className = 'history-item bg-gradient-to-r from-blue-50 to-purple-50 p-5 rounded-2xl border border-blue-100 hover:shadow-lg transition-all duration-300';
+          historyList.appendChild(element);
+        }
+        
+        const date = new Date(item.created_at);
+        const formattedDate = date.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        
+        const getScoreColor = (score) => {
+          if (score >= 90) return 'bg-emerald-500';
+          if (score >= 80) return 'bg-blue-500';
+          if (score >= 75) return 'bg-yellow-500';
+          return 'bg-orange-500';
+        };
+        
+        element.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-start gap-3 mb-3">
+                <span class="text-2xl">🎭</span>
+                <div>
+                  <h3 class="font-bold text-blue-800 text-lg">${item.JudulDrama}</h3>
+                  <p class="text-blue-600 text-sm">${formattedDate}</p>
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3">
+                <div class="bg-white/80 p-2 rounded-lg text-center">
+                  <div class="text-xs text-blue-600">Peran</div>
+                  <div class="font-bold text-blue-800">${item.PenguasaanPeranPemain}</div>
+                </div>
+                <div class="bg-white/80 p-2 rounded-lg text-center">
+                  <div class="text-xs text-purple-600">Ekspresi</div>
+                  <div class="font-bold text-purple-800">${item.EkspresiArtikulasiDialog}</div>
+                </div>
+                <div class="bg-white/80 p-2 rounded-lg text-center">
+                  <div class="text-xs text-pink-600">Alur</div>
+                  <div class="font-bold text-pink-800">${item.AlurCeritadanPesan}</div>
+                </div>
+                <div class="bg-white/80 p-2 rounded-lg text-center">
+                  <div class="text-xs text-cyan-600">Kerjasama</div>
+                  <div class="font-bold text-cyan-800">${item.KerjaSama}</div>
+                </div>
+                <div class="bg-white/80 p-2 rounded-lg text-center">
+                  <div class="text-xs text-yellow-600">Overall</div>
+                  <div class="font-bold text-yellow-800">${item.PenilaianKeseluruhan}</div>
+                </div>
+              </div>
+              
+              ${item.Komentar ? `
+                <div class="bg-white/60 p-3 rounded-lg">
+                  <p class="text-blue-700 text-sm italic">"${item.Komentar}"</p>
+                </div>
+              ` : ''}
+            </div>
+            
+            <div class="flex flex-col items-center gap-2">
+              <div class="score-badge ${getScoreColor(item.rata_rata)} text-white px-4 py-2 rounded-xl text-center">
+                <div class="text-xs opacity-90">Rata-rata</div>
+                <div class="text-2xl font-bold">${item.rata_rata}</div>
+              </div>
+              <button 
+                onclick="deleteRating('${item.__backendId}')"
+                class="text-red-500 hover:text-red-700 hover:bg-red-50 p-2 rounded-lg transition-all text-sm flex items-center gap-1"
+              >
+                <span>🗑️</span> Hapus
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      
+      // Remove deleted items
+      [...historyList.children].forEach(el => {
+        if (!existingIds.has(el.dataset.id)) {
+          el.remove();
+        }
+      });
+    }
+
+    // Delete single rating
+    async function deleteRating(id) {
+      const item = ratingsData.find(r => r.__backendId === id);
+      if (!item) return;
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.delete(item);
+        if (result.isOk) {
+          showToast('Penilaian berhasil dihapus', 'success');
+        } else {
+          showToast('Gagal menghapus penilaian', 'error');
+        }
+      }
+    }
+
+    // Show clear confirmation
+    function showClearConfirmation() {
+      document.getElementById('clear-confirmation').classList.remove('hidden');
+    }
+
+    // Hide clear confirmation
+    function hideClearConfirmation() {
+      document.getElementById('clear-confirmation').classList.add('hidden');
+    }
+
+    // Confirm clear all history
+    async function confirmClearHistory() {
+      hideClearConfirmation();
+      
+      if (window.dataSdk && ratingsData.length > 0) {
+        setLoading(true);
+        
+        for (const item of ratingsData) {
+          await window.dataSdk.delete(item);
+        }
+        
+        setLoading(false);
+        showToast('Semua riwayat berhasil dihapus', 'success');
+      }
+    }
+
+    // Apply configuration to UI
+    function applyConfig(cfg) {
+      document.getElementById('site-title').textContent = cfg.site_title || defaultConfig.site_title;
+      document.getElementById('subtitle').textContent = cfg.subtitle || defaultConfig.subtitle;
+      document.getElementById('footer-text').textContent = cfg.footer_text || defaultConfig.footer_text;
+      
+      // Apply font
+      const fontFamily = cfg.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+      
+      // Apply font size
+      const fontSize = cfg.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${fontSize}px`;
+    }
+
+    // Data handler for Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        ratingsData = data;
+        renderHistory(data);
+      }
+    };
+
+    // Initialize SDKs
+    async function initializeApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (cfg) => {
+            config = { ...defaultConfig, ...cfg };
+            applyConfig(config);
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+              },
+              {
+                get: () => cfg.accent_color || defaultConfig.accent_color,
+                set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+              },
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => cfg.font_family || defaultConfig.font_family,
+              set: (v) => { cfg.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+            },
+            fontSizeable: {
+              get: () => cfg.font_size || defaultConfig.font_size,
+              set: (v) => { cfg.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+            }
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['site_title', cfg.site_title || defaultConfig.site_title],
+            ['subtitle', cfg.subtitle || defaultConfig.subtitle],
+            ['api_url', cfg.api_url || defaultConfig.api_url],
+            ['footer_text', cfg.footer_text || defaultConfig.footer_text]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+
+      // Apply initial config
+      applyConfig(config);
+    }
+
+    // Start the app
+    initializeApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cfd53cb40faea77',t:'MTc3MTQxNTY0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
